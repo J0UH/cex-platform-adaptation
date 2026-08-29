@@ -24,7 +24,7 @@ A CEX or DAX combines accounts, orders, balances, markets, custody, administrati
 ## System shape
 
 ```mermaid
-flowchart LR
+flowchart TD
     n0["Client applications"]
     n1["API gateway"]
     n2["Exchange services"]
