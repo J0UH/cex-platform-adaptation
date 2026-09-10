@@ -1,23 +1,28 @@
-[← All systems](https://github.com/J0UH) · [Exchange and market infrastructure](https://github.com/J0UH/exchange-market-infrastructure)
-
-<p align="center">
-  <img src="assets/hero.webp" alt="A new structural wing is bolted to an existing frame at three visible seam plates" width="100%" />
-</p>
+[← All work](https://github.com/J0UH) · [Exchange and market infrastructure](https://github.com/J0UH/exchange-market-infrastructure)
 
 # CEX and DAX platform adaptation
 
-Some exchange work starts from an established open-source platform rather than a blank repository. The engineering challenge is still substantial: understand the topology, remove assumptions that do not fit, integrate custody and identity, shape the operator model, and make upgrades survivable.
+Adapting established exchange platforms to a different product, with care for the architecture already there.
 
-## The engineering problem
+<img src="assets/hero-v2.webp" alt="CEX and DAX platform adaptation illustrated as a crafted architectural model, with exposed sketch and structural framing" width="100%" />
 
-A CEX or DAX combines accounts, orders, balances, markets, custody, administration, and compliance-sensitive workflows. Adapting one safely requires a system view, not a theme change.
+Starting from an existing exchange gives you a substantial foundation and a substantial set of assumptions. Accounts, orders, balances, custody, and administration already have relationships that a product adaptation needs to understand.
 
+This work adapts OpenDAX and CoinAlpha's public Gateway API. The original platforms remain their authors' work. My focus is the topology, identity and wallet connections, deployment, and operator workflows around the adaptation.
 
-## Foundation and adaptation
+## Finding the seams before changing them
+
+I start by mapping who owns a balance and which transitions can change it. That helps separate product-specific changes from the underlying exchange model.
+
+The same thinking applies to upgrades. A useful adaptation needs a way to take upstream fixes without reworking every local change. Licence history and the distinction between upstream and local work stay visible.
+
+The resulting engineering problem reaches well beyond the public interface. The custody connection, gateway, and administrator's view all need to agree about the state of the product.
+
+## Built on
 
 The platform work adapts [OpenDAX](https://github.com/openware/opendax) and CoinAlpha's public Gateway API, both retained under Apache-2.0. The integration covers topology, identity, wallet and custody connections, operator workflows, deployment, and a maintainable upgrade path.
 
-## What the system covers
+## What the work covers
 
 - Open-source exchange evaluation
 - Service and deployment architecture
@@ -26,7 +31,8 @@ The platform work adapts [OpenDAX](https://github.com/openware/opendax) and Coin
 - Upgrade and licence management
 - Gateway and application integration
 
-## System shape
+<details>
+<summary>A closer look at the technical flow</summary>
 
 ```mermaid
 flowchart TD
@@ -42,14 +48,13 @@ accDescr: Client traffic and the upstream exchange core meet at an explicit prod
     verify -->|No| seam
 ```
 
-## Build notes
+</details>
 
-- Start by mapping ownership of balances and state transitions.
-- Keep upstream changes separable from product-specific adaptation.
-- Treat licences, security updates, and upgrade paths as architecture constraints.
+## Related work
 
-<sub>Public overview only. Source code, customer data, credentials, and private operating details are not included.</sub>
+- [Exchange and market infrastructure](https://github.com/J0UH/exchange-market-infrastructure)
+- [Technology adaptation and orchestration](https://github.com/J0UH/technology-adaptation)
 
-## Talk through a similar problem
+Working on a similar problem? [Tell me what you are building](mailto:ju@jomena.group?subject=CEX%20and%20DAX%20platform%20adaptation).
 
-Working on something similar? [Tell me about it](mailto:ju@jomena.group?subject=CEX%20and%20DAX%20platform%20adaptation).
+*This is a public account of the work. Source code and private operating details are not included in this repository.*
